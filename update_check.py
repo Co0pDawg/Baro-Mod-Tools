@@ -359,15 +359,27 @@ def check_mod(cfg, game_dir, versions, tools, state_dir, root=None):
             if any("{lua}" in a for a in t["cmd"]) and not tools.get("lua"):
                 checks.append(Check(name, "SKIP", "lua not found"))
                 continue
-            code, output = run_cmd([expand(a, ctx) for a in t["cmd"]], timeout=t.get("timeout", TIMEOUT), cwd=root,
-                                   env=dict(os.environ, BAROTRAUMA_DIR=game_dir))
+            cwd, label = root, name
+            if stale and t.get("needs_current_gameversion") and not build:
+                # The test requires gameversion to equal the installed game. Run it on a temporary copy
+                # with the bump already applied, so its other checks still count before the bump.
+                cwd = os.path.join(tmp, "bumped")
+                if not os.path.isdir(cwd):
+                    shutil.copytree(root, cwd, ignore=shutil.ignore_patterns(".git"))
+                    for pkg in cfg["packages"]:
+                        fl = os.path.join(cwd, pkg, "filelist.xml")
+                        with open(fl, "rb") as fh:
+                            data = fh.read()
+                        new = set_filelist_gameversion(data, versions["vanilla"])
+                        if new is not None and version_tuple(filelist_gameversion(data)) is not None \
+                                and version_tuple(filelist_gameversion(data)) < version_tuple(versions["vanilla"]):
+                            with open(fl, "wb") as fh:
+                                fh.write(new)
+                label = name + " (with gameversion bumped)"
+            code, output = run_cmd([expand(a, dict(ctx, root=cwd)) for a in t["cmd"]], timeout=t.get("timeout", TIMEOUT),
+                                   cwd=cwd, env=dict(os.environ, BAROTRAUMA_DIR=game_dir))
             last = (tail(output, 1) or [f"exit {code}"])[0][:160]
-            if code != 0 and stale and t.get("needs_current_gameversion"):
-                # this test pins gameversion to the installed game: it can pass only after the bump,
-                # and the rerun after a bump must pass it
-                checks.append(Check(name, "NOTE", "fails until the gameversion bump: " + last, output))
-                continue
-            checks.append(Check(name, "PASS" if code == 0 else "FAIL", last, "" if code == 0 else output))
+            checks.append(Check(label, "PASS" if code == 0 else "FAIL", last, "" if code == 0 else output))
 
         # 6. audit counts vs the last good run
         state = load_json(os.path.join(mod_state, "state.json"), {}) or {}

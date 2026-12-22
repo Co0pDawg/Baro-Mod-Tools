@@ -199,6 +199,17 @@ class BumpTests(Base):
         self.assertIn(b'gameversion="1.2.0.0"', self.data())
         self.assertIn("- PASS pin", self.report())
 
+    def test_pinned_test_other_failures_still_block(self):
+        # passes the gameversion pin on the bumped copy, but fails for another reason
+        self.cfg["tests"] = [{"name": "pin", "needs_current_gameversion": True, "cmd": ["{python}", "-c",
+                              "import sys; d=open('Pkg/filelist.xml','rb').read(); "
+                              "sys.exit(0 if b'1.2.0.0' in d and b'ok' in d else 1)"]}]
+        self.save_cfg()
+        before = self.data()
+        self.assertEqual(self.bump(), 1)
+        self.assertEqual(self.data(), before)
+        self.assertIn("FAIL pin (with gameversion bumped)", self.report())
+
     def test_pinned_test_still_fails_when_current(self):
         self.cfg["tests"] = [{"name": "x", "cmd": ["{python}", "-c", "import sys; sys.exit(1)"],
                               "needs_current_gameversion": True}]

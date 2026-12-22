@@ -75,7 +75,7 @@ Mods whose packages are generated (`build`, or `generated_in_repo`) aren't bumpe
 - `packages`: the package folders, each holding a `filelist.xml`. With `build` they're folders under `{out}`.
 - `build`: one command, or a list of commands, that writes the packages under `{out}`.
 - `tests[].cmd`: placeholders are `{python}`, `{lua}`, `{game}` and `{out}`. Tests run from the checkout root, with `BAROTRAUMA_DIR` set.
-- `tests[].needs_current_gameversion`: the test requires `gameversion` to equal the installed game. While a package is stale its failure is a NOTE; the rerun after a bump must pass it.
+- `tests[].needs_current_gameversion`: the test requires `gameversion` to equal the installed game. While a package is stale the test runs on a temporary copy with the bump applied, so its other failures still count.
 - `git_branches`: extra branches the mod's own tools read, such as `upstream`.
 - `generated_in_repo`: the committed package is a build output; the value is the rebuild command.
 
