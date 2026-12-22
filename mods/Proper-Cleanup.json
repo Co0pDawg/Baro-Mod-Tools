@@ -1,0 +1,17 @@
+{
+  "name": "Proper-Cleanup",
+  "repo": "Proper-Cleanup",
+  "packages": [
+    "ProperCleanup"
+  ],
+  "tests": [
+    {
+      "name": "lua tests/run_tests.lua",
+      "cmd": [
+        "{lua}",
+        "tests/run_tests.lua"
+      ]
+    }
+  ],
+  "ref": "origin/main"
+}

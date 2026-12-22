@@ -1,0 +1,31 @@
+{
+  "name": "Weapons-Retooled",
+  "repo": "Weapons-Retooled-Update",
+  "packages": [
+    "MUWR"
+  ],
+  "build": [
+    "{python}",
+    "-I",
+    "-B",
+    "tools/build.py",
+    "{game}",
+    "--out",
+    "{out}/MUWR"
+  ],
+  "tests": [
+    {
+      "name": "tools/verify.py (built)",
+      "cmd": [
+        "{python}",
+        "-I",
+        "-B",
+        "tools/verify.py",
+        "{game}",
+        "--out",
+        "{out}/MUWR"
+      ]
+    }
+  ],
+  "ref": "origin/main"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Exosuit-Platform",
+  "repo": "Exosuit-Platform",
+  "packages": [
+    "ExosuitPlatform"
+  ],
+  "tests": [
+    {
+      "name": "tests/verify.py",
+      "cmd": [
+        "{python}",
+        "-I",
+        "-B",
+        "tests/verify.py",
+        "{game}"
+      ],
+      "needs_current_gameversion": true
+    }
+  ],
+  "ref": "origin/main"
+}

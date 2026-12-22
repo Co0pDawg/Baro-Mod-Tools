@@ -1,0 +1,43 @@
+{
+  "name": "Mining-Sonar-Plus",
+  "repo": "Mining-Sonar-Plus",
+  "packages": [
+    "MiningSonarPlus",
+    "MiningSonarPlusExtras"
+  ],
+  "build": [
+    [
+      "{python}",
+      "-I",
+      "-B",
+      "tools/build.py",
+      "{game}",
+      "--out",
+      "{out}/MiningSonarPlus"
+    ],
+    [
+      "{python}",
+      "-I",
+      "-B",
+      "tools/build.py",
+      "{game}",
+      "--out",
+      "{out}/MiningSonarPlusExtras",
+      "--extras"
+    ]
+  ],
+  "tests": [
+    {
+      "name": "tests/verify.py (built)",
+      "cmd": [
+        "{python}",
+        "-I",
+        "-B",
+        "tests/verify.py",
+        "{game}",
+        "{out}/MiningSonarPlus"
+      ]
+    }
+  ],
+  "ref": "origin/main"
+}

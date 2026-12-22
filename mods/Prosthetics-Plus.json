@@ -1,0 +1,21 @@
+{
+  "name": "Prosthetics-Plus",
+  "repo": "Utility-Arm-Plus",
+  "packages": [
+    "ProstheticsPlus"
+  ],
+  "tests": [
+    {
+      "name": "tests/check_xml.py",
+      "cmd": [
+        "{python}",
+        "-B",
+        "tests/check_xml.py",
+        "ProstheticsPlus",
+        "--game-dir",
+        "{game}"
+      ]
+    }
+  ],
+  "ref": "origin/main"
+}

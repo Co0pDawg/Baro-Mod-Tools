@@ -1,0 +1,17 @@
+{
+  "name": "Sonar-Hotkeys",
+  "repo": "Sonar-Hotkeys",
+  "packages": [
+    "SonarHotkeys"
+  ],
+  "tests": [
+    {
+      "name": "lua tests/run_tests.lua",
+      "cmd": [
+        "{lua}",
+        "tests/run_tests.lua"
+      ]
+    }
+  ],
+  "ref": "origin/main"
+}

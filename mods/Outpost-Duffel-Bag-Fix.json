@@ -1,0 +1,23 @@
+{
+  "name": "Outpost-Duffel-Bag-Fix",
+  "repo": "Outpost-Duffel-Bag-Fix",
+  "packages": [
+    "OutpostDuffelBagFix"
+  ],
+  "tests": [
+    {
+      "name": "tests/verify.py",
+      "cmd": [
+        "{python}",
+        "-I",
+        "-B",
+        "tests/verify.py",
+        "{game}",
+        "OutpostDuffelBagFix"
+      ],
+      "needs_current_gameversion": true
+    }
+  ],
+  "ref": "origin/main",
+  "generated_in_repo": "python -I -B tools/build.py \"<game>\""
+}

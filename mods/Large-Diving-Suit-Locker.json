@@ -1,0 +1,33 @@
+{
+  "name": "Large-Diving-Suit-Locker",
+  "repo": "Large-Diving-Suit-Locker",
+  "packages": [
+    "LargeDivingSuitLocker",
+    "LargeDivingSuitLockerDescendant"
+  ],
+  "tests": [
+    {
+      "name": "tests/verify.py",
+      "cmd": [
+        "{python}",
+        "-I",
+        "-B",
+        "tests/verify.py",
+        "{game}"
+      ],
+      "needs_current_gameversion": true
+    },
+    {
+      "name": "tests/verify_descendant.py",
+      "cmd": [
+        "{python}",
+        "-I",
+        "-B",
+        "tests/verify_descendant.py",
+        "{game}"
+      ],
+      "needs_current_gameversion": true
+    }
+  ],
+  "ref": "origin/main"
+}

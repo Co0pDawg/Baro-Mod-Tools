@@ -1,0 +1,30 @@
+{
+  "name": "Divers-Backpack",
+  "repo": "Divers-Backpack-Update",
+  "packages": [
+    "DiversBackpack"
+  ],
+  "build": [
+    "{python}",
+    "-I",
+    "-B",
+    "tools/build.py",
+    "{game}",
+    "--out",
+    "{out}/DiversBackpack"
+  ],
+  "tests": [
+    {
+      "name": "tests/verify.py (built)",
+      "cmd": [
+        "{python}",
+        "-I",
+        "-B",
+        "tests/verify.py",
+        "{game}",
+        "{out}/DiversBackpack"
+      ]
+    }
+  ],
+  "ref": "origin/main"
+}
