@@ -1,6 +1,6 @@
 # Baro-Mod-Tools
 
-One game-update check for all of Cooper's Barotrauma mods. After a game or DLC update it checks every mod against the installed game. A mod's declared `gameversion` is bumped only after a clean run.
+One game-update check for a set of Barotrauma mods (the Co0pDawg mods). After a game or DLC update it checks every mod against the installed game. A mod's declared `gameversion` is bumped only after a clean run.
 
 ## Run it
 
