@@ -1,0 +1,31 @@
+{
+  "name": "Quality-Ammo-Boxes",
+  "repo": "Quality-Ammo-Boxes-Update",
+  "packages": [
+    "QualityAmmoBoxes"
+  ],
+  "build": [
+    "{python}",
+    "-I",
+    "-B",
+    "tools/build.py",
+    "{game}",
+    "--out",
+    "{out}/QualityAmmoBoxes"
+  ],
+  "tests": [
+    {
+      "name": "tests/verify.py (built)",
+      "cmd": [
+        "{python}",
+        "-I",
+        "-B",
+        "tests/verify.py",
+        "{game}",
+        "--out",
+        "{out}/QualityAmmoBoxes"
+      ]
+    }
+  ],
+  "ref": "origin/main"
+}

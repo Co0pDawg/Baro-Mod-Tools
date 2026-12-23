@@ -1,0 +1,9 @@
+{
+  "name": "Knuckle-Sandwich",
+  "repo": "DAV-Knuckledusta",
+  "packages": [
+    "DA(V) Knuckle Sandwich"
+  ],
+  "ref": "origin/main",
+  "tests": []
+}

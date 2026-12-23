@@ -1,0 +1,9 @@
+{
+  "name": "Gladius",
+  "repo": "Baro-Gladius",
+  "packages": [
+    "Gladius"
+  ],
+  "ref": "origin/main",
+  "tests": []
+}

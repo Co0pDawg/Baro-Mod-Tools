@@ -1,0 +1,9 @@
+{
+  "name": "R-278-Dugang",
+  "repo": "Baro-R-278-Dugang",
+  "packages": [
+    "R-278 #Dugang"
+  ],
+  "ref": "origin/main",
+  "tests": []
+}

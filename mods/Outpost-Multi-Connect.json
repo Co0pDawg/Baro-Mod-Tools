@@ -1,0 +1,17 @@
+{
+  "name": "Outpost-Multi-Connect",
+  "repo": "Outpost-Multi-Connect",
+  "packages": [
+    "OutpostMultiConnect"
+  ],
+  "tests": [
+    {
+      "name": "lua tests/run_tests.lua",
+      "cmd": [
+        "{lua}",
+        "tests/run_tests.lua"
+      ]
+    }
+  ],
+  "ref": "origin/main"
+}

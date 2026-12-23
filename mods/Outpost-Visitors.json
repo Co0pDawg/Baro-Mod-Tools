@@ -1,0 +1,9 @@
+{
+  "name": "Outpost-Visitors",
+  "repo": "Outpost-Visitors",
+  "packages": [
+    "OutpostVisitors"
+  ],
+  "ref": "origin/main",
+  "tests": []
+}

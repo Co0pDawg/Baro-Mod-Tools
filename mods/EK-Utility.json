@@ -1,0 +1,31 @@
+{
+  "name": "EK-Utility",
+  "repo": "EKUtility-Update",
+  "packages": [
+    "EKUtility",
+    "EKUtilityToolTweaks",
+    "EKUtilitySuits",
+    "EKUtilityArm",
+    "EKUtilityOutpostFix"
+  ],
+  "tests": [
+    {
+      "name": "tools/game_update_check.py --full",
+      "cmd": [
+        "{python}",
+        "-I",
+        "-B",
+        "tools/game_update_check.py",
+        "--full",
+        "--game",
+        "{game}",
+        "--state",
+        "{out}/ek-state"
+      ]
+    }
+  ],
+  "ref": "origin/main",
+  "git_branches": [
+    "upstream"
+  ]
+}
